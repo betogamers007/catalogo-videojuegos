@@ -17,14 +17,14 @@ input{flex:1;min-width:210px;padding:13px 15px;background:#1a1f2a;color:white;bo
 <header><div class="logo">GAME<span>ZONE</span></div><p class="sub">Explora nuestro catálogo de videojuegos</p></header>
 <main><div class="tools"><input id="search" type="search" placeholder="Buscar un videojuego..." aria-label="Buscar videojuego">
 <div class="filters" id="filters"></div></div><p id="count"></p><section class="grid" id="grid"></section><button class="more" id="more" hidden>Mostrar más juegos</button></main>
-<footer>Catálogo de muestra · Personaliza títulos y portadas</footer>
+<footer>Catálogo de videojuegos</footer>
 <script>
-const juegos = [{"nombre": "God of War Ragnarök", "consola": "PS5", "imagen": "portadas/01.svg"}, {"nombre": "Spider-Man 2", "consola": "PS5", "imagen": "portadas/02.svg"}, {"nombre": "Horizon Forbidden West", "consola": "PS5", "imagen": "portadas/03.svg"}, {"nombre": "Gran Turismo 7", "consola": "PS5", "imagen": "portadas/04.svg"}, {"nombre": "The Last of Us Part II", "consola": "PS4", "imagen": "portadas/05.svg"}, {"nombre": "Ghost of Tsushima", "consola": "PS4", "imagen": "portadas/06.svg"}, {"nombre": "Mario Kart 8 Deluxe", "consola": "Switch", "imagen": "portadas/07.svg"}, {"nombre": "Zelda: Tears of the Kingdom", "consola": "Switch", "imagen": "portadas/08.svg"}, {"nombre": "Super Mario Odyssey", "consola": "Switch", "imagen": "portadas/09.svg"}, {"nombre": "Elden Ring", "consola": "PC", "imagen": "portadas/10.svg"}, {"nombre": "Cyberpunk 2077", "consola": "PC", "imagen": "portadas/11.svg"}, {"nombre": "Resident Evil 4", "consola": "PS5", "imagen": "portadas/12.svg"}];
+let juegos = [];
 let consola='Todos',pagina=0;const porPagina=12;
 const grid=document.querySelector('#grid'),count=document.querySelector('#count'),more=document.querySelector('#more');
 const filters=document.querySelector('#filters'),search=document.querySelector('#search');
-const categorias=['Todos',...new Set(juegos.map(j=>j.consola))];
-function renderFilters(){filters.replaceChildren();categorias.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===consola?'active':'';b.onclick=()=>{consola=c;pagina=0;renderFilters();render()};filters.append(b)})}
+
+function renderFilters(){const categorias=['Todos',...new Set(juegos.map(j=>j.consola))];filters.replaceChildren();categorias.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===consola?'active':'';b.onclick=()=>{consola=c;pagina=0;renderFilters();render()};filters.append(b)})}
 function render(){
  const q=search.value.trim().toLocaleLowerCase('es');
  const resultados=juegos.filter(j=>(consola==='Todos'||j.consola===consola)&&j.nombre.toLocaleLowerCase('es').includes(q));
@@ -36,5 +36,5 @@ function render(){
  card.append(img,h,small);grid.append(card)});
  more.hidden=resultados.length<=(pagina+1)*porPagina;
 }
-more.onclick=()=>{pagina++;render()};search.addEventListener('input',()=>{pagina=0;render()});renderFilters();render();
+more.onclick=()=>{pagina++;render()};search.addEventListener('input',()=>{pagina=0;render()});async function iniciar(){try{const r=await fetch('juegos.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('No se pudo leer juegos.json');juegos=await r.json();if(!Array.isArray(juegos))throw Error('Formato incorrecto');renderFilters();render()}catch(e){count.textContent='Error al cargar el catálogo: '+e.message}}iniciar();
 </script></body></html>
