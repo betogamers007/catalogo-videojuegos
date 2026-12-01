@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "God of War Ragnarök",
+    "consola": "PS5",
+    "imagen": "portadas/01.svg"
+  },
+  {
+    "nombre": "Spider-Man 2",
+    "consola": "PS5",
+    "imagen": "portadas/02.svg"
+  },
+  {
+    "nombre": "Horizon Forbidden West",
+    "consola": "PS5",
+    "imagen": "portadas/03.svg"
+  },
+  {
+    "nombre": "Gran Turismo 7",
+    "consola": "PS5",
+    "imagen": "portadas/04.svg"
+  },
+  {
+    "nombre": "The Last of Us Part II",
+    "consola": "PS4",
+    "imagen": "portadas/05.svg"
+  },
+  {
+    "nombre": "Ghost of Tsushima",
+    "consola": "PS4",
+    "imagen": "portadas/06.svg"
+  },
+  {
+    "nombre": "Mario Kart 8 Deluxe",
+    "consola": "Switch",
+    "imagen": "portadas/07.svg"
+  },
+  {
+    "nombre": "Zelda: Tears of the Kingdom",
+    "consola": "Switch",
+    "imagen": "portadas/08.svg"
+  },
+  {
+    "nombre": "Super Mario Odyssey",
+    "consola": "Switch",
+    "imagen": "portadas/09.svg"
+  },
+  {
+    "nombre": "Elden Ring",
+    "consola": "PC",
+    "imagen": "portadas/10.svg"
+  },
+  {
+    "nombre": "Cyberpunk 2077",
+    "consola": "PC",
+    "imagen": "portadas/11.svg"
+  },
+  {
+    "nombre": "Resident Evil 4",
+    "consola": "PS5",
+    "imagen": "portadas/12.svg"
+  }
+]
