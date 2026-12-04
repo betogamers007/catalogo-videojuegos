@@ -31,14 +31,16 @@ visor.addEventListener('click',e=>{if(e.target===visor)visor.close()});
 visor.addEventListener('close',()=>{document.body.classList.remove('visor-abierto');portadaGrande.removeAttribute('src')});
 
 let juegos = [];
+const categoriasActivas=['PS4','Switch','PS3','Wii','PS2'];
+function categoriaDe(valor){const clave=String(valor??'').trim().toLowerCase().replace(/[\s_-]+/g,'');return ({ps4:'PS4',playstation4:'PS4',switch:'Switch',nintendoswitch:'Switch',ps3:'PS3',playstation3:'PS3',wii:'Wii',nintendowii:'Wii',ps2:'PS2',playstation2:'PS2'})[clave]||'';}
 let consola='Todos',pagina=0;const porPagina=12;
 const grid=document.querySelector('#grid'),count=document.querySelector('#count'),more=document.querySelector('#more');
 const filters=document.querySelector('#filters'),search=document.querySelector('#search');
 
-function renderFilters(){const categorias=['Todos',...new Set(juegos.map(j=>j.consola))];filters.replaceChildren();categorias.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===consola?'active':'';b.onclick=()=>{consola=c;pagina=0;renderFilters();render()};filters.append(b)})}
+function renderFilters(){const categorias=['Todos',...categoriasActivas];filters.replaceChildren();categorias.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===consola?'active':'';b.onclick=()=>{consola=c;pagina=0;renderFilters();render()};filters.append(b)})}
 function render(){
  const q=search.value.trim().toLocaleLowerCase('es');
- const resultados=juegos.filter(j=>(consola==='Todos'||j.consola===consola)&&j.nombre.toLocaleLowerCase('es').includes(q));
+ const resultados=juegos.filter(j=>categoriasActivas.includes(categoriaDe(j.consola))&&(consola==='Todos'||categoriaDe(j.consola)===consola)&&j.nombre.toLocaleLowerCase('es').includes(q));
  count.textContent=`${resultados.length} juego${resultados.length===1?'':'s'} encontrado${resultados.length===1?'':'s'}`;
  grid.replaceChildren();resultados.slice(0,(pagina+1)*porPagina).forEach(j=>{
  const card=document.createElement('article');card.className='game';
