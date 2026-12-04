@@ -9,10 +9,10 @@ main{max-width:1200px;margin:auto;padding:25px 20px} .tools{display:flex;gap:12p
 input{flex:1;min-width:210px;padding:13px 15px;background:#1a1f2a;color:white;border:1px solid #343b49;border-radius:10px;font:inherit}
 .filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.more{border:1px solid #394151;background:#1a1f2a;color:#e4e6ec;border-radius:10px;padding:11px 15px;cursor:pointer}
 .filters button.active{background:#e94755;border-color:#e94755;color:white}#count{color:#a9b0bf;font-size:14px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
-.game{min-width:0}.game img{width:100%;aspect-ratio:0.85;object-fit:contain;object-position:center;border-radius:7px;background:#202735;display:block}.game h3{font-size:14px;line-height:1.35;margin:9px 0 3px}.game small{color:#a9b0bf}
-.more{display:block;margin:28px auto}footer{text-align:center;color:#87909f;font-size:12px;padding:30px}
-@media(max-width:450px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.logo{font-size:23px}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.game{min-width:0}.game img{width:100%;aspect-ratio:1 / 1;object-fit:contain;object-position:center;border-radius:7px;background:transparent;display:block}.game h3{font-size:16px;line-height:1.35;margin:9px 0 3px}.game small{color:#a9b0bf}
+.more[hidden]{display:none}.more{display:block;margin:28px auto}footer{text-align:center;color:#87909f;font-size:12px;padding:30px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.logo{font-size:23px}}
 </style></head><body>
 <header><div class="logo">GAME<span>ZONE</span></div><p class="sub">Explora nuestro catálogo de videojuegos</p></header>
 <main><div class="tools"><input id="search" type="search" placeholder="Buscar un videojuego..." aria-label="Buscar videojuego">
@@ -31,7 +31,7 @@ function render(){
  count.textContent=`${resultados.length} juego${resultados.length===1?'':'s'} encontrado${resultados.length===1?'':'s'}`;
  grid.replaceChildren();resultados.slice(0,(pagina+1)*porPagina).forEach(j=>{
  const card=document.createElement('article');card.className='game';
- const img=document.createElement('img');img.src=j.imagen;img.alt='Portada de muestra: '+j.nombre;img.loading='lazy';img.decoding='async';img.width=340;img.height=400;
+ const img=document.createElement('img');img.src=j.imagen;img.alt='Portada: '+j.nombre;img.loading='lazy';img.decoding='async';img.width=400;img.height=400;
  const h=document.createElement('h3');h.textContent=j.nombre;const small=document.createElement('small');small.textContent=j.consola;
  card.append(img,h,small);grid.append(card)});
  more.hidden=resultados.length<=(pagina+1)*porPagina;
